@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jawaban1.KaryawanController" style="-fx-padding: 20;">
+    <Label text="Sistem Manajemen Data Karyawan" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10.0">
+
+        <VBox spacing="5.0">
+            <TextField fx:id="txtId" promptText="ID Karyawan"/>
+            <TextField fx:id="txtNama" promptText="Nama Lengkap"/>
+            <TextField fx:id="txtPosisi" promptText="Posisi/Jabatan"/>
+            <TextField fx:id="txtGaji" promptText="Gaji (Rp)"/>
+
+            <HBox spacing="10.0" style="-fx-padding: 10 0 0 0;">
+                <Button text="Tambah" onAction="#onTambahClick" style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+                <Button text="Update" onAction="#onUpdateClick" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="Hapus" onAction="#onHapusClick" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" spacing="10.0">
+            <TableView fx:id="tableKaryawan" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+                    <TableColumn fx:id="colNama" text="Nama" prefWidth="150"/>
+                    <TableColumn fx:id="colPosisi" text="Posisi" prefWidth="120"/>
+                    <TableColumn fx:id="colGaji" text="Gaji" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblTotalGaji" text="Total Beban Gaji: Rp 0" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+    </HBox>
+</VBox>
